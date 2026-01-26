@@ -110,13 +110,13 @@ const Homepage = () => {
               <span>AI-Powered Smart Farming</span>
             </div>
             <h1 className="hero-title">
-              Farming Decisions <span className="highlight">Intelligence</span> Pe, 
-              <br />Guesswork Pe Nahi
+              <span className="highlight">Smart</span> Farming for 
+              <br />Smarter Harvests
             </h1>
             <p className="hero-description">
-              KisanCare AI farmers ko data-driven, real-time aur personalized guidance 
-              provide karta hai. Climate change, unpredictable weather, aur market 
-              uncertainty se ladne ke liye AI-powered solutions.
+              KisanCare AI provides farmers with data-driven, real-time and personalized 
+              guidance. AI-powered solutions to combat climate change, unpredictable 
+              weather, and market uncertainty.
             </p>
             <div className="hero-actions">
               {isAuthenticated ? (
