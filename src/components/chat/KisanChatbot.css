@@ -1,0 +1,79 @@
+.kc-chat-container {
+  width: 100%;
+  max-width: 500px;
+  height: 520px;
+  background: #fff;
+  border-radius: 16px;
+  box-shadow: 0 4px 14px rgba(0,0,0,0.08);
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+}
+
+.kc-chat-header {
+  padding: 14px 18px;
+  background: #2e7d32;
+  color: white;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.kc-status {
+  font-size: 12px;
+  opacity: 0.9;
+}
+
+.kc-chat-body {
+  flex: 1;
+  padding: 14px;
+  overflow-y: auto;
+  background: #f6f8f7;
+}
+
+.kc-message {
+  max-width: 75%;
+  padding: 10px 14px;
+  border-radius: 14px;
+  margin-bottom: 10px;
+  font-size: 14px;
+  line-height: 1.4;
+}
+
+.kc-message.bot {
+  background: #e8f5e9;
+  align-self: flex-start;
+}
+
+.kc-message.user {
+  background: #2e7d32;
+  color: white;
+  align-self: flex-end;
+}
+
+.kc-chat-input {
+  display: flex;
+  padding: 10px;
+  border-top: 1px solid #eee;
+}
+
+.kc-chat-input input {
+  flex: 1;
+  border: none;
+  padding: 10px;
+  outline: none;
+  font-size: 14px;
+}
+
+.kc-chat-input button {
+  background: #2e7d32;
+  color: white;
+  border: none;
+  padding: 10px 16px;
+  border-radius: 10px;
+  cursor: pointer;
+}
+
+.kc-chat-input button:hover {
+  background: #256628;
+}
