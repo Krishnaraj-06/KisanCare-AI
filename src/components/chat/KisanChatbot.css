@@ -45,6 +45,24 @@
   align-self: flex-start;
 }
 
+.kc-message.bot strong {
+  display: block;
+  margin-top: 8px;
+  color: #1b5e20;
+  font-size: 13px;
+  text-transform: uppercase;
+  letter-spacing: 0.3px;
+}
+
+.kc-message.bot ul {
+  margin: 4px 0 4px 16px;
+  padding: 0;
+}
+
+.kc-message.bot li {
+  margin-bottom: 2px;
+}
+
 .kc-message.user {
   background: #2e7d32;
   color: white;
@@ -76,4 +94,25 @@
 
 .kc-chat-input button:hover {
   background: #256628;
+}
+
+.kc-mic-active {
+  background: #c62828 !important;
+  animation: pulse 1s infinite;
+}
+
+@keyframes pulse {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.6; }
+}
+
+.kc-lang-select {
+  border: 1px solid #2e7d32;
+  border-radius: 8px;
+  padding: 6px 4px;
+  font-size: 12px;
+  color: #2e7d32;
+  background: white;
+  cursor: pointer;
+  outline: none;
 }

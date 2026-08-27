@@ -1,10 +1,13 @@
 import React, { useState, useEffect } from 'react'
 import { useNavigate } from 'react-router-dom'
 import { Cloud, Droplets, Wind, Thermometer, MapPin, Search, ArrowLeft, Sun, CloudRain, AlertTriangle, Eye, Gauge, Leaf, Sprout } from 'lucide-react'
+import { useTranslation } from '../context/TranslationContext'
+import LanguageToggle from '../components/LanguageToggle'
 import './Weather.css'
 
 const Weather = () => {
   const navigate = useNavigate()
+  const { t } = useTranslation()
   const [location, setLocation] = useState('Delhi')
   const [searchInput, setSearchInput] = useState('')
   const [weatherData, setWeatherData] = useState(null)
@@ -60,17 +63,17 @@ const Weather = () => {
     if (weather.current.temperature > 35) {
       alerts.push({
         type: 'high-temp',
-        title: 'High Temperature Alert',
-        message: `Temperatures expected to reach ${weather.current.temperature}°C. Risk of heat stress to crops.`,
-        recommendations: ['Increase irrigation frequency', 'Apply mulch to retain moisture', 'Monitor for signs of heat stress']
+        title: t('highTempAlert'),
+        message: `${t('temperature')} ${weather.current.temperature}°C.`,
+        recommendations: [t('humidity'), t('wind'), t('weatherAdvice')]
       })
     }
     if (weather.current.windSpeed > 25) {
       alerts.push({
         type: 'wind',
-        title: 'Strong Wind Alert',
-        message: `Strong winds expected with speeds up to ${weather.current.windSpeed} km/h.`,
-        recommendations: ['Secure loose structures', 'Protect young plants', 'Delay spraying pesticides or fertilizers']
+        title: t('strongWindAlert'),
+        message: `${t('windSpeed')} ${weather.current.windSpeed} km/h.`,
+        recommendations: [t('weatherAdvice')]
       })
     }
     return alerts
@@ -100,13 +103,14 @@ const Weather = () => {
     <div className="weather-page">
       <div className="weather-header">
         <button onClick={() => navigate('/dashboard')} className="back-btn">
-          <ArrowLeft size={20} /> Back
+          <ArrowLeft size={20} /> {t('back')}
         </button>
+        <LanguageToggle />
         <div className="search-bar">
           <MapPin size={18} />
           <input
             type="text"
-            placeholder="Search location..."
+            placeholder={t('searchLocation')}
             value={searchInput}
             onChange={(e) => setSearchInput(e.target.value)}
             onKeyPress={(e) => e.key === 'Enter' && handleSearch(e)}
@@ -117,7 +121,7 @@ const Weather = () => {
         </div>
       </div>
 
-      {loading && <div className="loading">Loading...</div>}
+      {loading && <div className="loading">{t('loading')}</div>}
       {error && <div className="error">{error}</div>}
 
       {weatherData && !loading && (
@@ -125,7 +129,7 @@ const Weather = () => {
           <div className="main-content">
             <div className="current-weather">
               <div className="section-header">
-                <h2>Current Weather</h2>
+                <h2>{t('currentWeather')}</h2>
                 <div className="location-tag">
                   <MapPin size={14} />
                   {weatherData.location}
@@ -135,40 +139,40 @@ const Weather = () => {
                 <div className="weather-stat">
                   <Thermometer size={20} className="stat-icon" />
                   <div className="stat-info">
-                    <div className="stat-label">Temperature</div>
+                    <div className="stat-label">{t('temperature')}</div>
                     <div className="stat-value">{weatherData.current.temperature}°C</div>
-                    <div className="stat-sub">Feels like {weatherData.current.feelsLike}°C</div>
+                    <div className="stat-sub">{t('feelsLike')} {weatherData.current.feelsLike}°C</div>
                   </div>
                 </div>
                 <div className="weather-stat">
                   <Droplets size={20} className="stat-icon" />
                   <div className="stat-info">
-                    <div className="stat-label">Humidity</div>
+                    <div className="stat-label">{t('humidity')}</div>
                     <div className="stat-value">{weatherData.current.humidity}%</div>
-                    <div className="stat-sub">Visibility 10km</div>
+                    <div className="stat-sub">{t('visibility')} 10km</div>
                   </div>
                 </div>
                 <div className="weather-stat">
                   <Wind size={20} className="stat-icon" />
                   <div className="stat-info">
-                    <div className="stat-label">Wind Speed</div>
+                    <div className="stat-label">{t('windSpeed')}</div>
                     <div className="stat-value">{weatherData.current.windSpeed} km/h</div>
-                    <div className="stat-sub">Pressure 1010hPa</div>
+                    <div className="stat-sub">{t('pressure')} 1010hPa</div>
                   </div>
                 </div>
                 <div className="weather-stat">
                   <Sun size={20} className="stat-icon" />
                   <div className="stat-info">
-                    <div className="stat-label">UV Index</div>
+                    <div className="stat-label">{t('uvIndex')}</div>
                     <div className="stat-value">{weatherData.current.temperature > 30 ? '10' : '5'}</div>
-                    <div className="stat-sub">{weatherData.current.temperature > 30 ? 'High exposure' : 'Moderate'}</div>
+                    <div className="stat-sub">{weatherData.current.temperature > 30 ? t('highExposure') : t('moderate')}</div>
                   </div>
                 </div>
               </div>
             </div>
 
             <div className="hourly-forecast">
-              <h3>Hourly Forecast</h3>
+              <h3>{t('hourlyForecast')}</h3>
               <div className="hourly-grid">
                 {[0, 3, 6, 9, 12, 15, 18].map((hour, i) => {
                   const temp = weatherData.current.temperature - Math.floor(Math.random() * 5)
@@ -187,7 +191,7 @@ const Weather = () => {
             </div>
 
             <div className="day-forecast">
-              <h3>5-Day Forecast</h3>
+              <h3>{t('fiveDayForecast')}</h3>
               {weatherData.forecast.slice(0, 5).map((day, i) => (
                 <div key={i} className="day-item">
                   <div className="day-name">{day.day}</div>
@@ -205,7 +209,7 @@ const Weather = () => {
               <div className="weather-alerts">
                 <div className="alert-header">
                   <AlertTriangle size={18} />
-                  <h3>Weather Alerts</h3>
+                  <h3>{t('weatherAlerts')}</h3>
                 </div>
                 {alerts.map((alert, i) => (
                   <div key={i} className={`alert-card alert-${alert.type}`}>
@@ -214,7 +218,7 @@ const Weather = () => {
                       <div className="alert-title">{alert.title}</div>
                       <div className="alert-message">{alert.message}</div>
                       <div className="alert-recommendations">
-                        <strong>Recommendations:</strong>
+                        <strong>{t('recommendations')}:</strong>
                         <ul>
                           {alert.recommendations.map((rec, j) => (
                             <li key={j}>{rec}</li>
@@ -230,7 +234,7 @@ const Weather = () => {
             <div className="farming-advisories">
               <div className="advisory-header">
                 <Leaf size={18} />
-                <h3>Farming Advisories</h3>
+                <h3>{t('farmingAdvisories')}</h3>
               </div>
               <div className="advisory-list">
                 {farmingAdvice.map((advice, i) => (

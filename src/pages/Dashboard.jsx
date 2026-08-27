@@ -5,6 +5,7 @@ import {
   Droplets,
   Leaf,
   TrendingUp,
+  ShoppingCart,
   AlertTriangle,
   CheckCircle2,
   MapPin,
@@ -594,6 +595,13 @@ const Dashboard = () => {
           >
             <TrendingUp className="nav-icon" />
             <span>Reports</span>
+          </button>
+          <button
+            className="nav-item"
+            onClick={() => navigate('/mandi')}
+          >
+            <ShoppingCart className="nav-icon" />
+            <span>Mandi Prices</span>
           </button>
           <button
             className="nav-item"

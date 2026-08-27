@@ -1,0 +1,60 @@
+project: KisanCare-AI
+version: "2.0"
+
+seed: 42
+
+data:
+  plantvillage_dir: "ml/datasets/plantvillage"
+  plantdoc_dir: "ml/datasets/plantdoc"
+  image_size: 224
+  train_split: 0.70
+  val_split: 0.15
+  test_split: 0.15
+
+augmentation:
+  random_crop: true
+  horizontal_flip: true
+  vertical_flip: false
+  rotation_degrees: 15
+  brightness: 0.2
+  contrast: 0.2
+  noise: false
+
+models:
+  convnext:
+    name: "convnext_small"
+    pretrained: true
+    epochs: 30
+    batch_size: 16
+    lr: 0.0001
+    weight_decay: 0.01
+    scheduler: "cosine"
+    early_stopping_patience: 5
+    checkpoint_dir: "models/convnext"
+
+  swin:
+    name: "swin_small_patch4_window7_224"
+    pretrained: true
+    epochs: 30
+    batch_size: 16
+    lr: 0.0001
+    weight_decay: 0.01
+    scheduler: "cosine"
+    early_stopping_patience: 5
+    checkpoint_dir: "models/swin"
+
+uncertainty:
+  temperature_scaling: true
+  confidence_threshold: 0.70  # determined on validation set
+
+rag:
+  embedding_model: "sentence-transformers/all-MiniLM-L6-v2"
+  faiss_index_path: "models/rag/faiss.index"
+  knowledge_base_dir: "ml/rag/knowledge_base"
+  top_k: 5
+
+evaluation:
+  output_dir: "experiments/outputs"
+  save_confusion_matrix: true
+  save_training_curves: true
+  save_gradcam: true

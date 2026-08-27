@@ -4,11 +4,14 @@ import { Leaf, Mail, Lock, User, MapPin, Crop, LandPlot, Briefcase, ArrowRight, 
 import Button from '../components/Button'
 import Card from '../components/Card'
 import { useAuth } from '../context/AuthContext'
+import { useTranslation } from '../context/TranslationContext'
+import LanguageToggle from '../components/LanguageToggle'
 import './Auth.css'
 
 const Register = () => {
   const navigate = useNavigate()
   const { register } = useAuth()
+  const { t } = useTranslation()
   const [step, setStep] = useState(1) // 1: Role selection, 2: Form
   const [selectedRole, setSelectedRole] = useState('')
   const [formData, setFormData] = useState({
@@ -220,11 +223,10 @@ const Register = () => {
             {step === 1 ? (
               <>
                 <div className="role-selection-header">
-                  <h1 className="auth-title">Create Your Account</h1>
-                  <p className="auth-subtitle">First, select your occupation type</p>
-                  <div className="role-selection-badge">
-                    <span className="badge-text">Required Step</span>
-                  </div>
+                  <h1 className="auth-title">{t('createAccount')}</h1>
+                  <p className="auth-subtitle">{t('selectOccupation')}</p>
+                  <div style={{ display: 'flex', justifyContent: 'flex-end' }}><LanguageToggle /></div>
+                  <div className="role-selection-badge"><span className="badge-text">{t('requiredStep')}</span></div>
                 </div>
 
                 {error && <div className="auth-error">{error}</div>}
@@ -247,24 +249,14 @@ const Register = () => {
                 </div>
 
                 <div className="auth-actions">
-                  <Button
-                    type="button"
-                    variant="primary"
-                    size="lg"
-                    onClick={handleNext}
-                    disabled={!selectedRole}
-                  >
-                    Continue
-                    <ArrowRight className="btn-icon" />
+                  <Button type="button" variant="primary" size="lg" onClick={handleNext} disabled={!selectedRole}>
+                    {t('continue')}<ArrowRight className="btn-icon" />
                   </Button>
                 </div>
-
                 <div className="auth-footer">
                   <p className="auth-footer-text">
-                    Already have an account?{' '}
-                    <Link to="/login" className="auth-link">
-                      Sign in
-                    </Link>
+                    {t('alreadyHaveAccount')}{' '}
+                    <Link to="/login" className="auth-link">{t('signIn')}</Link>
                   </p>
                 </div>
               </>
@@ -279,11 +271,9 @@ const Register = () => {
                     <ArrowLeft className="btn-icon" />
                     Back
                   </button>
-                  <h1 className="auth-title">Complete Your Profile</h1>
+                  <h1 className="auth-title">{t('completeProfile')}</h1>
                   <p className="auth-subtitle">
-                    {selectedRole === 'farmer'
-                      ? 'Tell us about your farming setup'
-                      : 'Tell us about your professional role'}
+                    {selectedRole === 'farmer' ? t('farmerSetup') : t('professionalRole')}
                   </p>
                 </div>
 
@@ -291,75 +281,33 @@ const Register = () => {
 
                 <form onSubmit={handleSubmit} className="auth-form">
                   <div className="form-group">
-                    <label className="form-label">
-                      <User className="form-icon" />
-                      Full Name
-                    </label>
-                    <input
-                      type="text"
-                      className="form-input"
-                      placeholder="Enter your full name"
-                      value={formData.name}
-                      onChange={(e) => setFormData({ ...formData, name: e.target.value })}
-                      required
-                    />
+                    <label className="form-label"><User className="form-icon" />{t('fullName')}</label>
+                    <input type="text" className="form-input" placeholder={t('fullName')}
+                      value={formData.name} onChange={(e) => setFormData({ ...formData, name: e.target.value })} required />
                   </div>
-
                   <div className="form-group">
-                    <label className="form-label">
-                      <Mail className="form-icon" />
-                      Email Address
-                    </label>
-                    <input
-                      type="email"
-                      className="form-input"
-                      placeholder="your.email@example.com"
-                      value={formData.email}
-                      onChange={(e) => setFormData({ ...formData, email: e.target.value })}
-                      required
-                    />
+                    <label className="form-label"><Mail className="form-icon" />{t('emailAddress')}</label>
+                    <input type="email" className="form-input" placeholder="your.email@example.com"
+                      value={formData.email} onChange={(e) => setFormData({ ...formData, email: e.target.value })} required />
                   </div>
 
                   <div className="form-row">
                     <div className="form-group">
-                      <label className="form-label">
-                        <Lock className="form-icon" />
-                        Password
-                      </label>
-                      <input
-                        type="password"
-                        className="form-input"
-                        placeholder="At least 6 characters"
-                        value={formData.password}
-                        onChange={(e) => setFormData({ ...formData, password: e.target.value })}
-                        required
-                        minLength={6}
-                      />
+                      <label className="form-label"><Lock className="form-icon" />{t('password')}</label>
+                      <input type="password" className="form-input" placeholder={t('password')}
+                        value={formData.password} onChange={(e) => setFormData({ ...formData, password: e.target.value })} required minLength={6} />
                     </div>
-
                     <div className="form-group">
-                      <label className="form-label">
-                        <Lock className="form-icon" />
-                        Confirm Password
-                      </label>
-                      <input
-                        type="password"
-                        className="form-input"
-                        placeholder="Re-enter password"
-                        value={formData.confirmPassword}
-                        onChange={(e) => setFormData({ ...formData, confirmPassword: e.target.value })}
-                        required
-                      />
+                      <label className="form-label"><Lock className="form-icon" />{t('confirmPassword')}</label>
+                      <input type="password" className="form-input" placeholder={t('confirmPassword')}
+                        value={formData.confirmPassword} onChange={(e) => setFormData({ ...formData, confirmPassword: e.target.value })} required />
                     </div>
                   </div>
 
                   {selectedRole === 'farmer' ? (
                     <>
                       <div className="form-group">
-                        <label className="form-label">
-                          <MapPin className="form-icon" />
-                          Location
-                        </label>
+                        <label className="form-label"><MapPin className="form-icon" />{t('location')}</label>
                         <div style={{ display: 'flex', gap: '8px' }}>
                           <input
                             type="text"
@@ -370,15 +318,10 @@ const Register = () => {
                             required
                             style={{ flex: 1 }}
                           />
-                          <Button
-                            type="button"
-                            variant="outline"
-                            onClick={handleGetLocation}
-                            disabled={isGettingLocation}
-                            style={{ whiteSpace: 'nowrap', minWidth: 'fit-content' }}
-                          >
+                          <Button type="button" variant="outline" onClick={handleGetLocation} disabled={isGettingLocation}
+                            style={{ whiteSpace: 'nowrap', minWidth: 'fit-content' }}>
                             <Navigation className="btn-icon" style={{ width: '16px', height: '16px' }} />
-                            {isGettingLocation ? 'Getting...' : 'Use My Location'}
+                            {isGettingLocation ? t('getting') : t('useMyLocation')}
                           </Button>
                         </div>
                         {locationError && (
@@ -390,7 +333,7 @@ const Register = () => {
                           <div style={{ marginTop: '12px', border: '1px solid #e5e7eb', borderRadius: '8px', overflow: 'hidden' }}>
                             <div style={{ padding: '8px', background: '#f9fafb', borderBottom: '1px solid #e5e7eb', display: 'flex', alignItems: 'center', gap: '6px' }}>
                               <Map size={16} style={{ color: '#10b981' }} />
-                              <span style={{ fontSize: '0.875rem', fontWeight: '500' }}>Your Location on Map</span>
+                              <span style={{ fontSize: '0.875rem', fontWeight: '500' }}>{t('yourLocationOnMap')}</span>
                             </div>
                             <iframe
                               width="100%"
@@ -405,17 +348,10 @@ const Register = () => {
                       </div>
 
                       <div className="form-group">
-                        <label className="form-label">
-                          <Crop className="form-icon" />
-                          Primary Crop Type
-                        </label>
-                        <select
-                          className="form-input"
-                          value={formData.primaryCrop}
-                          onChange={(e) => setFormData({ ...formData, primaryCrop: e.target.value })}
-                          required
-                        >
-                          <option value="">Select crop type</option>
+                        <label className="form-label"><Crop className="form-icon" />{t('primaryCropType')}</label>
+                        <select className="form-input" value={formData.primaryCrop}
+                          onChange={(e) => setFormData({ ...formData, primaryCrop: e.target.value })} required>
+                          <option value="">{t('selectCropType')}</option>
                           {crops.map((crop) => (
                             <option key={crop.id} value={crop.id}>
                               {crop.name}
@@ -425,17 +361,10 @@ const Register = () => {
                       </div>
 
                       <div className="form-group">
-                        <label className="form-label">
-                          <LandPlot className="form-icon" />
-                          Land Size
-                        </label>
-                        <select
-                          className="form-input"
-                          value={formData.landSize}
-                          onChange={(e) => setFormData({ ...formData, landSize: e.target.value })}
-                          required
-                        >
-                          <option value="">Select land size</option>
+                        <label className="form-label"><LandPlot className="form-icon" />{t('landSize')}</label>
+                        <select className="form-input" value={formData.landSize}
+                          onChange={(e) => setFormData({ ...formData, landSize: e.target.value })} required>
+                          <option value="">{t('selectLandSize')}</option>
                           {landSizes.map((size) => (
                             <option key={size.id} value={size.id}>
                               {size.label}
@@ -445,9 +374,7 @@ const Register = () => {
                       </div>
 
                       <div className="form-group">
-                        <label className="form-label">
-                          Farming Preferences (Optional)
-                        </label>
+                        <label className="form-label">{t('farmingPreferences')}</label>
                         <textarea
                           className="form-input form-textarea"
                           placeholder="e.g., Organic farming, Sustainable practices, etc."
@@ -458,18 +385,12 @@ const Register = () => {
                       </div>
 
                       <div className="form-group">
-                        <label className="form-label">
-                          <Languages className="form-icon" />
-                          Language Preference
-                        </label>
-                        <select
-                          className="form-input"
-                          value={formData.languagePreference}
-                          onChange={(e) => setFormData({ ...formData, languagePreference: e.target.value })}
-                          required
-                        >
+                        <label className="form-label"><Languages className="form-icon" />{t('languagePreference')}</label>
+                        <select className="form-input" value={formData.languagePreference}
+                          onChange={(e) => setFormData({ ...formData, languagePreference: e.target.value })} required>
                           <option value="hindi">Hindi</option>
                           <option value="english">English</option>
+                          <option value="marathi">Marathi</option>
                           <option value="both">Both (Hindi & English)</option>
                         </select>
                       </div>
@@ -477,10 +398,7 @@ const Register = () => {
                   ) : (
                     <>
                       <div className="form-group">
-                        <label className="form-label">
-                          <Briefcase className="form-icon" />
-                          Role Type
-                        </label>
+                        <label className="form-label"><Briefcase className="form-icon" />{t('roleType')}</label>
                         <input
                           type="text"
                           className="form-input"
@@ -492,10 +410,7 @@ const Register = () => {
                       </div>
 
                       <div className="form-group">
-                        <label className="form-label">
-                          <MapPin className="form-icon" />
-                          Region of Operation
-                        </label>
+                        <label className="form-label"><MapPin className="form-icon" />{t('regionOfOperation')}</label>
                         <input
                           type="text"
                           className="form-input"
@@ -507,9 +422,7 @@ const Register = () => {
                       </div>
 
                       <div className="form-group">
-                        <label className="form-label">
-                          Responsibility Scope
-                        </label>
+                        <label className="form-label">{t('responsibilityScope')}</label>
                         <textarea
                           className="form-input form-textarea"
                           placeholder="Describe your responsibilities and scope of work"
@@ -522,15 +435,8 @@ const Register = () => {
                     </>
                   )}
 
-                  <Button
-                    type="submit"
-                    variant="primary"
-                    size="lg"
-                    className="auth-submit"
-                    disabled={isLoading}
-                  >
-                    {isLoading ? 'Creating account...' : 'Create Account'}
-                    <ArrowRight className="btn-icon" />
+                  <Button type="submit" variant="primary" size="lg" className="auth-submit" disabled={isLoading}>
+                    {isLoading ? t('creatingAccount') : t('createAccount')}<ArrowRight className="btn-icon" />
                   </Button>
                 </form>
               </>

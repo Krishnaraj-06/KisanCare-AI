@@ -9,6 +9,8 @@ import ModernDashboard from './pages/ModernDashboard'
 import Profile from './pages/Profile'
 import Weather from './pages/Weather'
 import CropHealth from './pages/CropHealth'
+import FarmTracker from './pages/FarmTracker'
+import MandiPrices from './pages/MandiPrices'
 import ProtectedRoute from './components/ProtectedRoute'
 import './App.css'
 
@@ -50,6 +52,22 @@ function App() {
               element={
                 <ProtectedRoute>
                   <CropHealth />
+                </ProtectedRoute>
+              }
+            />
+            <Route
+              path="/farm-tracker"
+              element={
+                <ProtectedRoute>
+                  <FarmTracker />
+                </ProtectedRoute>
+              }
+            />
+            <Route
+              path="/mandi"
+              element={
+                <ProtectedRoute>
+                  <MandiPrices />
                 </ProtectedRoute>
               }
             />

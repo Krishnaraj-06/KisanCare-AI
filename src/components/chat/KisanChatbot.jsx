@@ -1,4 +1,4 @@
-import { useState, useRef } from "react"
+import { useState, useRef, useEffect } from "react"
 import "./KisanChatbot.css"
 
 export default function KisanChatbot() {
@@ -8,8 +8,25 @@ export default function KisanChatbot() {
   const [input, setInput] = useState("")
   const [typing, setTyping] = useState(false)
   const [selectedImage, setSelectedImage] = useState(null)
+  const [isListening, setIsListening] = useState(false)
+  const [voiceLang, setVoiceLang] = useState("en-IN")
   const recognitionRef = useRef(null)
   const fileInputRef = useRef(null)
+  const chatBodyRef = useRef(null)
+
+  useEffect(() => {
+    if (chatBodyRef.current)
+      chatBodyRef.current.scrollTop = chatBodyRef.current.scrollHeight
+  }, [messages, typing])
+
+  const formatBotMessage = (text) => {
+    return text
+      .replace(/\*\*(.+?)\*\*/g, '<strong>$1</strong>')
+      .replace(/^- (.+)/gm, '<li>$1</li>')
+      .replace(/(<li>.*<\/li>)/gs, '<ul>$1</ul>')
+      .replace(/\n{2,}/g, '</p><p>')
+      .replace(/\n/g, '<br/>')
+  }
 
   const speak = (text) => {
     const speech = new SpeechSynthesisUtterance(text)
@@ -69,22 +86,40 @@ export default function KisanChatbot() {
     setSelectedImage(null)
   }
 
-  const startListening = () => {
-    const SpeechRecognition =
-      window.SpeechRecognition || window.webkitSpeechRecognition
+  const toggleListening = () => {
+    if (isListening) {
+      recognitionRef.current?.stop()
+      setIsListening(false)
+      return
+    }
 
+    const SpeechRecognition = window.SpeechRecognition || window.webkitSpeechRecognition
     if (!SpeechRecognition) {
-      alert("Speech recognition not supported in this browser")
+      alert("Voice input not supported in this browser. Please use Chrome.")
       return
     }
 
     recognitionRef.current = new SpeechRecognition()
-    recognitionRef.current.lang = "en-IN"
+    recognitionRef.current.lang = voiceLang
+    recognitionRef.current.interimResults = true
     recognitionRef.current.start()
+    setIsListening(true)
 
     recognitionRef.current.onresult = event => {
-      const transcript = event.results[0][0].transcript
+      const transcript = Array.from(event.results)
+        .map(r => r[0].transcript)
+        .join("")
       setInput(transcript)
+    }
+
+    recognitionRef.current.onend = () => {
+      setIsListening(false)
+    }
+
+    recognitionRef.current.onerror = (e) => {
+      setIsListening(false)
+      if (e.error === "not-allowed")
+        alert("Microphone permission denied. Please allow mic access.")
     }
   }
 
@@ -103,10 +138,13 @@ export default function KisanChatbot() {
         <span className="kc-status">● Online</span>
       </div>
 
-      <div className="kc-chat-body">
+      <div className="kc-chat-body" ref={chatBodyRef}>
         {messages.map((msg, i) => (
           <div key={i} className={`kc-message ${msg.bot ? "bot" : "user"}`}>
-            {msg.text}
+            {msg.bot
+              ? <span dangerouslySetInnerHTML={{ __html: formatBotMessage(msg.text) }} />
+              : msg.text
+            }
           </div>
         ))}
 
@@ -130,7 +168,26 @@ export default function KisanChatbot() {
           style={{ display: 'none' }}
         />
         <button onClick={() => fileInputRef.current?.click()} title="Upload image">📷</button>
-        <button onClick={startListening} title="Voice input">🎤</button>
+        <select
+          value={voiceLang}
+          onChange={e => setVoiceLang(e.target.value)}
+          className="kc-lang-select"
+          title="Voice language"
+        >
+          <option value="en-IN">EN</option>
+          <option value="hi-IN">हिं</option>
+          <option value="pa-IN">ਪੰ</option>
+          <option value="mr-IN">मर</option>
+          <option value="te-IN">తె</option>
+          <option value="ta-IN">த</option>
+        </select>
+        <button
+          onClick={toggleListening}
+          title={isListening ? "Stop listening" : "Voice input"}
+          className={isListening ? "kc-mic-active" : ""}
+        >
+          {isListening ? "🔴" : "🎤"}
+        </button>
         <button onClick={sendMessage}>Send</button>
       </div>
     </div>

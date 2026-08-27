@@ -18,11 +18,14 @@ import Card from '../components/Card'
 import Button from '../components/Button'
 import Badge from '../components/Badge'
 import { useAuth } from '../context/AuthContext'
+import { useTranslation } from '../context/TranslationContext'
+import LanguageToggle from '../components/LanguageToggle'
 import './Profile.css'
 
 const Profile = () => {
   const navigate = useNavigate()
   const { user, updateProfile, logout } = useAuth()
+  const { t } = useTranslation()
   const [isEditing, setIsEditing] = useState(false)
   const [formData, setFormData] = useState({
     name: user?.name || '',
@@ -135,10 +138,10 @@ const Profile = () => {
       <div className="profile-container">
         <div className="profile-header">
           <Button variant="outline" onClick={() => navigate('/dashboard')}>
-            <ArrowLeft className="btn-icon" />
-            Back to Dashboard
+            <ArrowLeft className="btn-icon" />{t('backToDashboard')}
           </Button>
-          <h1 className="profile-title">My Profile</h1>
+          <h1 className="profile-title">{t('myProfile')}</h1>
+          <LanguageToggle />
         </div>
 
         {success && (
@@ -177,15 +180,10 @@ const Profile = () => {
           {/* Profile Details Card */}
           <Card hover className="profile-details">
             <div className="profile-details-header">
-              <h2 className="section-title">Profile Information</h2>
+              <h2 className="section-title">{t('profileInformation')}</h2>
               {!isEditing && (
-                <Button
-                  variant="secondary"
-                  size="sm"
-                  onClick={() => setIsEditing(true)}
-                >
-                  <Edit className="btn-icon" />
-                  Edit Profile
+                <Button variant="secondary" size="sm" onClick={() => setIsEditing(true)}>
+                  <Edit className="btn-icon" />{t('editProfile')}
                 </Button>
               )}
             </div>
@@ -193,61 +191,28 @@ const Profile = () => {
             {isEditing ? (
               <form onSubmit={handleSave} className="profile-form">
                 <div className="form-group">
-                  <label className="form-label">
-                    <User className="form-icon" />
-                    Full Name
-                  </label>
-                  <input
-                    type="text"
-                    className="form-input"
-                    value={formData.name}
-                    onChange={(e) => setFormData({ ...formData, name: e.target.value })}
-                    required
-                  />
+                  <label className="form-label"><User className="form-icon" />{t('fullName')}</label>
+                  <input type="text" className="form-input" value={formData.name}
+                    onChange={(e) => setFormData({ ...formData, name: e.target.value })} required />
                 </div>
-
                 <div className="form-group">
-                  <label className="form-label">
-                    <Mail className="form-icon" />
-                    Email Address
-                  </label>
-                  <input
-                    type="email"
-                    className="form-input"
-                    value={formData.email}
-                    onChange={(e) => setFormData({ ...formData, email: e.target.value })}
-                    required
-                  />
+                  <label className="form-label"><Mail className="form-icon" />{t('emailAddress')}</label>
+                  <input type="email" className="form-input" value={formData.email}
+                    onChange={(e) => setFormData({ ...formData, email: e.target.value })} required />
                 </div>
 
                 {user.role === 'farmer' ? (
                   <>
                     <div className="form-group">
-                      <label className="form-label">
-                        <MapPin className="form-icon" />
-                        Location
-                      </label>
-                      <input
-                        type="text"
-                        className="form-input"
-                        value={formData.location}
-                        onChange={(e) => setFormData({ ...formData, location: e.target.value })}
-                        required
-                      />
+                      <label className="form-label"><MapPin className="form-icon" />{t('location')}</label>
+                      <input type="text" className="form-input" value={formData.location}
+                        onChange={(e) => setFormData({ ...formData, location: e.target.value })} required />
                     </div>
-
                     <div className="form-group">
-                      <label className="form-label">
-                        <Crop className="form-icon" />
-                        Primary Crop Type
-                      </label>
-                      <select
-                        className="form-input"
-                        value={formData.primaryCrop}
-                        onChange={(e) => setFormData({ ...formData, primaryCrop: e.target.value })}
-                        required
-                      >
-                        <option value="">Select crop type</option>
+                      <label className="form-label"><Crop className="form-icon" />{t('primaryCropType')}</label>
+                      <select className="form-input" value={formData.primaryCrop}
+                        onChange={(e) => setFormData({ ...formData, primaryCrop: e.target.value })} required>
+                        <option value="">{t('selectCropType')}</option>
                         {crops.map((crop) => (
                           <option key={crop.id} value={crop.id}>
                             {crop.name}
@@ -257,17 +222,10 @@ const Profile = () => {
                     </div>
 
                     <div className="form-group">
-                      <label className="form-label">
-                        <LandPlot className="form-icon" />
-                        Land Size
-                      </label>
-                      <select
-                        className="form-input"
-                        value={formData.landSize}
-                        onChange={(e) => setFormData({ ...formData, landSize: e.target.value })}
-                        required
-                      >
-                        <option value="">Select land size</option>
+                      <label className="form-label"><LandPlot className="form-icon" />{t('landSize')}</label>
+                      <select className="form-input" value={formData.landSize}
+                        onChange={(e) => setFormData({ ...formData, landSize: e.target.value })} required>
+                        <option value="">{t('selectLandSize')}</option>
                         {landSizes.map((size) => (
                           <option key={size.id} value={size.id}>
                             {size.label}
@@ -277,9 +235,7 @@ const Profile = () => {
                     </div>
 
                     <div className="form-group">
-                      <label className="form-label">
-                        Farming Preferences
-                      </label>
+                      <label className="form-label">{t('farmingPreferencesLabel')}</label>
                       <textarea
                         className="form-input form-textarea"
                         value={formData.farmingPreferences}
@@ -289,18 +245,12 @@ const Profile = () => {
                     </div>
 
                     <div className="form-group">
-                      <label className="form-label">
-                        <Languages className="form-icon" />
-                        Language Preference
-                      </label>
-                      <select
-                        className="form-input"
-                        value={formData.languagePreference}
-                        onChange={(e) => setFormData({ ...formData, languagePreference: e.target.value })}
-                        required
-                      >
+                      <label className="form-label"><Languages className="form-icon" />{t('languagePreference')}</label>
+                      <select className="form-input" value={formData.languagePreference}
+                        onChange={(e) => setFormData({ ...formData, languagePreference: e.target.value })} required>
                         <option value="hindi">Hindi</option>
                         <option value="english">English</option>
+                        <option value="marathi">Marathi</option>
                         <option value="both">Both (Hindi & English)</option>
                       </select>
                     </div>
@@ -308,37 +258,17 @@ const Profile = () => {
                 ) : (
                   <>
                     <div className="form-group">
-                      <label className="form-label">
-                        <Briefcase className="form-icon" />
-                        Role Type
-                      </label>
-                      <input
-                        type="text"
-                        className="form-input"
-                        value={formData.roleType}
-                        onChange={(e) => setFormData({ ...formData, roleType: e.target.value })}
-                        required
-                      />
+                      <label className="form-label"><Briefcase className="form-icon" />{t('roleType')}</label>
+                      <input type="text" className="form-input" value={formData.roleType}
+                        onChange={(e) => setFormData({ ...formData, roleType: e.target.value })} required />
                     </div>
-
                     <div className="form-group">
-                      <label className="form-label">
-                        <MapPin className="form-icon" />
-                        Region of Operation
-                      </label>
-                      <input
-                        type="text"
-                        className="form-input"
-                        value={formData.region}
-                        onChange={(e) => setFormData({ ...formData, region: e.target.value })}
-                        required
-                      />
+                      <label className="form-label"><MapPin className="form-icon" />{t('regionOfOperation')}</label>
+                      <input type="text" className="form-input" value={formData.region}
+                        onChange={(e) => setFormData({ ...formData, region: e.target.value })} required />
                     </div>
-
                     <div className="form-group">
-                      <label className="form-label">
-                        Responsibility Scope
-                      </label>
+                      <label className="form-label">{t('responsibilityScope')}</label>
                       <textarea
                         className="form-input form-textarea"
                         value={formData.responsibilityScope}
@@ -351,92 +281,57 @@ const Profile = () => {
                 )}
 
                 <div className="profile-form-actions">
-                  <Button
-                    type="button"
-                    variant="outline"
-                    onClick={() => {
+                  <Button type="button" variant="outline" onClick={() => {
                       setIsEditing(false)
-                      setFormData({
-                        name: user.name || '',
-                        email: user.email || '',
-                        location: user.location || '',
-                        primaryCrop: user.primaryCrop || '',
-                        landSize: user.landSize || '',
-                        farmingPreferences: user.farmingPreferences || '',
-                        languagePreference: user.languagePreference || 'hindi',
-                        roleType: user.roleType || '',
-                        region: user.region || '',
-                        responsibilityScope: user.responsibilityScope || '',
-                      })
-                    }}
-                  >
-                    Cancel
+                      setFormData({ name: user.name||'', email: user.email||'', location: user.location||'',
+                        primaryCrop: user.primaryCrop||'', landSize: user.landSize||'',
+                        farmingPreferences: user.farmingPreferences||'', languagePreference: user.languagePreference||'hindi',
+                        roleType: user.roleType||'', region: user.region||'', responsibilityScope: user.responsibilityScope||'' })
+                    }}>{t('cancel')}
                   </Button>
                   <Button type="submit" variant="primary" disabled={isLoading}>
-                    <Save className="btn-icon" />
-                    {isLoading ? 'Saving...' : 'Save Changes'}
+                    <Save className="btn-icon" />{isLoading ? t('saving') : t('saveChanges')}
                   </Button>
                 </div>
               </form>
             ) : (
               <div className="profile-info">
-                <div className="info-item">
-                  <span className="info-label">Name</span>
-                  <span className="info-value">{user.name}</span>
-                </div>
-                <div className="info-item">
-                  <span className="info-label">Email</span>
-                  <span className="info-value">{user.email}</span>
-                </div>
+                <div className="info-item"><span className="info-label">{t('name')}</span><span className="info-value">{user.name}</span></div>
+                <div className="info-item"><span className="info-label">{t('email')}</span><span className="info-value">{user.email}</span></div>
 
                 {user.role === 'farmer' ? (
                   <>
                     {user.location && (
                       <div className="info-item">
-                        <span className="info-label">
-                          <MapPin className="info-icon" />
-                          Location
-                        </span>
+                        <span className="info-label"><MapPin className="info-icon" />{t('location')}</span>
                         <span className="info-value">{user.location}</span>
                       </div>
                     )}
                     {user.primaryCrop && (
                       <div className="info-item">
-                        <span className="info-label">
-                          <Crop className="info-icon" />
-                          Primary Crop
-                        </span>
-                        <span className="info-value">
-                          {crops.find((c) => c.id === user.primaryCrop)?.name || user.primaryCrop}
-                        </span>
+                        <span className="info-label"><Crop className="info-icon" />{t('primaryCrop')}</span>
+                        <span className="info-value">{crops.find((c) => c.id === user.primaryCrop)?.name || user.primaryCrop}</span>
                       </div>
                     )}
                     {user.landSize && (
                       <div className="info-item">
-                        <span className="info-label">
-                          <LandPlot className="info-icon" />
-                          Land Size
-                        </span>
-                        <span className="info-value">
-                          {landSizes.find((s) => s.id === user.landSize)?.label || user.landSize}
-                        </span>
+                        <span className="info-label"><LandPlot className="info-icon" />{t('landSize')}</span>
+                        <span className="info-value">{landSizes.find((s) => s.id === user.landSize)?.label || user.landSize}</span>
                       </div>
                     )}
                     {user.farmingPreferences && (
                       <div className="info-item">
-                        <span className="info-label">Farming Preferences</span>
+                        <span className="info-label">{t('farmingPreferencesLabel')}</span>
                         <span className="info-value">{user.farmingPreferences}</span>
                       </div>
                     )}
                     {user.languagePreference && (
                       <div className="info-item">
-                        <span className="info-label">
-                          <Languages className="info-icon" />
-                          Language Preference
-                        </span>
+                        <span className="info-label"><Languages className="info-icon" />{t('languagePreference')}</span>
                         <span className="info-value">
-                          {user.languagePreference === 'hindi' ? 'Hindi' : 
-                           user.languagePreference === 'english' ? 'English' : 
+                          {user.languagePreference === 'hindi' ? 'Hindi' :
+                           user.languagePreference === 'english' ? 'English' :
+                           user.languagePreference === 'marathi' ? 'Marathi' :
                            'Both (Hindi & English)'}
                         </span>
                       </div>
@@ -446,25 +341,19 @@ const Profile = () => {
                   <>
                     {user.roleType && (
                       <div className="info-item">
-                        <span className="info-label">
-                          <Briefcase className="info-icon" />
-                          Role Type
-                        </span>
+                        <span className="info-label"><Briefcase className="info-icon" />{t('roleType')}</span>
                         <span className="info-value">{user.roleType}</span>
                       </div>
                     )}
                     {user.region && (
                       <div className="info-item">
-                        <span className="info-label">
-                          <MapPin className="info-icon" />
-                          Region
-                        </span>
+                        <span className="info-label"><MapPin className="info-icon" />{t('region')}</span>
                         <span className="info-value">{user.region}</span>
                       </div>
                     )}
                     {user.responsibilityScope && (
                       <div className="info-item">
-                        <span className="info-label">Responsibility Scope</span>
+                        <span className="info-label">{t('responsibilityScope')}</span>
                         <span className="info-value">{user.responsibilityScope}</span>
                       </div>
                     )}
@@ -478,21 +367,11 @@ const Profile = () => {
           <Card className="profile-logout-card">
             <div className="logout-section">
               <div className="logout-info">
-                <h3 className="logout-title">Session Management</h3>
-                <p className="logout-description">
-                  Sign out from your account. You'll need to log in again to access your dashboard.
-                </p>
+                <h3 className="logout-title">{t('sessionManagement')}</h3>
+                <p className="logout-description">{t('signOutDescription')}</p>
               </div>
-              <Button
-                variant="outline"
-                onClick={() => {
-                  logout()
-                  navigate('/')
-                }}
-                className="logout-button"
-              >
-                <LogOut className="btn-icon" />
-                Sign Out
+              <Button variant="outline" onClick={() => { logout(); navigate('/') }} className="logout-button">
+                <LogOut className="btn-icon" />{t('signOut')}
               </Button>
             </div>
           </Card>

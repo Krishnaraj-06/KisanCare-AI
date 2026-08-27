@@ -5,11 +5,13 @@ import 'leaflet/dist/leaflet.css'
 import L from 'leaflet'
 import {
   Cloud, Droplets, Wind, Thermometer, Gauge, Leaf, AlertTriangle,
-  TrendingUp, User, LogOut, MapPin, RefreshCw, Sparkles, Navigation, MessageCircle, Activity
+  TrendingUp, User, LogOut, MapPin, RefreshCw, Sparkles, Navigation, MessageCircle, Activity, BarChart2, ShoppingCart
 } from 'lucide-react'
 import { useAuth } from '../context/AuthContext'
+import { useTranslation } from '../context/TranslationContext'
 import Button from '../components/Button'
 import Card from '../components/Card'
+import LanguageToggle from '../components/LanguageToggle'
 import KisanChatbot from '../components/chat/KisanChatbot'
 import './ModernDashboard.css'
 
@@ -38,6 +40,7 @@ const LocationSelector = ({ onLocationSelect, position }) => {
 const ModernDashboard = () => {
   const navigate = useNavigate()
   const { user, logout } = useAuth()
+  const { t } = useTranslation()
   
   const [location, setLocation] = useState({ lat: 23.2599, lng: 77.4126, name: 'Loading...' })
   const [weather, setWeather] = useState(null)
@@ -194,36 +197,38 @@ const ModernDashboard = () => {
         </div>
         <nav className="sidebar-nav">
           <button className={`nav-item ${activeTab === 'dashboard' ? 'active' : ''}`} onClick={() => setActiveTab('dashboard')}>
-            <MapPin className="nav-icon" />
-            <span>Dashboard</span>
+            <MapPin className="nav-icon" /><span>{t('dashboard')}</span>
           </button>
           <button className={`nav-item ${activeTab === 'chat' ? 'active' : ''}`} onClick={() => setActiveTab('chat')}>
-            <MessageCircle className="nav-icon" />
-            <span>AI Chat</span>
+            <MessageCircle className="nav-icon" /><span>{t('aiChat')}</span>
           </button>
           <button className="nav-item" onClick={() => navigate('/weather')}>
-            <Cloud className="nav-icon" />
-            <span>Weather</span>
+            <Cloud className="nav-icon" /><span>{t('weather')}</span>
           </button>
           <button className="nav-item" onClick={() => navigate('/crop-health')}>
-            <Activity className="nav-icon" />
-            <span>Crop Health</span>
+            <Activity className="nav-icon" /><span>{t('cropHealth')}</span>
+          </button>
+          <button className="nav-item" onClick={() => navigate('/farm-tracker')}>
+            <BarChart2 className="nav-icon" /><span>{t('farmTracker')}</span>
+          </button>
+          <button className="nav-item" onClick={() => navigate('/mandi')}>
+            <ShoppingCart className="nav-icon" /><span>{t('mandiPrices')}</span>
           </button>
           <button className={`nav-item ${activeTab === 'profile' ? 'active' : ''}`} onClick={() => navigate('/profile')}>
-            <User className="nav-icon" />
-            <span>Profile</span>
+            <User className="nav-icon" /><span>{t('profile')}</span>
           </button>
         </nav>
         <div className="sidebar-footer">
           {user && (
             <div className="sidebar-user">
               <div className="sidebar-user-name">{user.name}</div>
-              <div className="sidebar-user-role">Farmer</div>
+              <div className="sidebar-user-role">{t('farmer')}</div>
             </div>
           )}
+          <LanguageToggle />
           <Button variant="outline" size="sm" onClick={() => { logout(); navigate('/') }}>
             <LogOut className="btn-icon" />
-            Logout
+            {t('logout')}
           </Button>
         </div>
       </aside>
@@ -232,17 +237,14 @@ const ModernDashboard = () => {
         {activeTab === 'dashboard' && (
           <>
             <header className="dashboard-header">
-              <h1>Farmer Assistant Dashboard</h1>
-              <p className="subtitle">Real-time Crop Monitoring, Weather Advice & More!</p>
+              <h1>{t('farmerAssistant')}</h1>
+              <p className="subtitle">{t('realtimeMonitoring')}</p>
             </header>
 
             <div className="dashboard-grid">
           <Card className="map-card">
             <div className="card-header">
-              <div className="header-left">
-                <MapPin className="header-icon" />
-                <h2>Crop Map</h2>
-              </div>
+              <div className="header-left"><MapPin className="header-icon" /><h2>{t('cropMap')}</h2></div>
               <div style={{ display: 'flex', gap: '0.5rem' }}>
                 <button className="refresh-btn" onClick={useMyLocation} title="Use My Location">
                   <Navigation size={18} />
@@ -270,74 +272,46 @@ const ModernDashboard = () => {
                 <LocationSelector onLocationSelect={handleLocationSelect} position={[location.lat, location.lng]} />
               </MapContainer>
             </div>
-            <p className="map-hint">Click anywhere on map to get AI farming advice for that location</p>
+            <p className="map-hint">{t('clickMapForAdvice')}</p>
           </Card>
 
           <div className="right-panel">
             <Card className="weather-card">
               <div className="card-header">
-                <div className="header-left">
-                  <Cloud className="header-icon" />
-                  <h2>Weather Conditions</h2>
-                </div>
+                <div className="header-left"><Cloud className="header-icon" /><h2>{t('weatherConditions')}</h2></div>
               </div>
-              
               {loading ? (
-                <div className="loading">Loading weather data...</div>
+                <div className="loading">{t('loadingWeather')}</div>
               ) : weather ? (
                 <>
                   <div className="weather-content">
-                    <div className="weather-item">
-                      <span className="weather-label">Temperature</span>
-                      <span className="weather-value">{weather.temperature}°C</span>
-                    </div>
-                    <div className="weather-item">
-                      <span className="weather-label">Feels Like</span>
-                      <span className="weather-value">{weather.feelsLike}°C</span>
-                    </div>
-                    <div className="weather-item">
-                      <span className="weather-label">Humidity</span>
-                      <span className="weather-value">{weather.humidity}%</span>
-                    </div>
-                    <div className="weather-item">
-                      <span className="weather-label">Wind Speed</span>
-                      <span className="weather-value">{weather.windSpeed} km/h</span>
-                    </div>
-                    <div className="weather-item">
-                      <span className="weather-label">Condition</span>
-                      <span className="weather-value">{weather.condition}</span>
-                    </div>
-                    <div className="weather-item">
-                      <span className="weather-label">Pressure</span>
-                      <span className="weather-value">{weather.pressure} hPa</span>
-                    </div>
+                    <div className="weather-item"><span className="weather-label">{t('temperature')}</span><span className="weather-value">{weather.temperature}°C</span></div>
+                    <div className="weather-item"><span className="weather-label">{t('feelsLike')}</span><span className="weather-value">{weather.feelsLike}°C</span></div>
+                    <div className="weather-item"><span className="weather-label">{t('humidity')}</span><span className="weather-value">{weather.humidity}%</span></div>
+                    <div className="weather-item"><span className="weather-label">{t('windSpeed')}</span><span className="weather-value">{weather.windSpeed} km/h</span></div>
+                    <div className="weather-item"><span className="weather-label">{t('condition')}</span><span className="weather-value">{weather.condition}</span></div>
+                    <div className="weather-item"><span className="weather-label">{t('pressure')}</span><span className="weather-value">{weather.pressure} hPa</span></div>
                   </div>
-
-
                 </>
               ) : null}
             </Card>
 
             <Card className="ai-advisory-card">
               <div className="card-header">
-                <div className="header-left">
-                  <Sparkles className="header-icon" />
-                  <h2>AI Farming Advisory</h2>
-                </div>
+                <div className="header-left"><Sparkles className="header-icon" /><h2>{t('aiFarmingAdvisory')}</h2></div>
               </div>
-
               {loadingAdvice ? (
                 <div className="loading-advice">
                   <RefreshCw className="spin" size={32} />
-                  <p>Analyzing location and generating farming advice...</p>
+                  <p>{t('analyzingLocation')}</p>
                 </div>
               ) : aiAdvice ? (
                 <div className="ai-advice-content" dangerouslySetInnerHTML={{ __html: aiAdvice }} />
               ) : (
                 <div className="no-advice">
                   <MapPin size={48} />
-                  <p>Click anywhere on the map to get AI-powered farming advice for that location</p>
-                  <small>Advice includes weather analysis, irrigation, fertilizer, pest risks & action plans</small>
+                  <p>{t('clickMapForAdvice')}</p>
+                  <small>{t('adviceIncludes')}</small>
                 </div>
               )}
             </Card>
@@ -349,8 +323,8 @@ const ModernDashboard = () => {
         {activeTab === 'chat' && (
           <div className="chat-tab-container">
             <header className="dashboard-header">
-              <h1>AI Crop Assistant</h1>
-              <p className="subtitle">Ask questions about crops, diseases, and farming advice</p>
+              <h1>{t('aiCropAssistant')}</h1>
+              <p className="subtitle">{t('askQuestions')}</p>
             </header>
             <KisanChatbot />
           </div>

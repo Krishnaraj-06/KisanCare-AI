@@ -1,0 +1,240 @@
+/* ── Page ── */
+.mandi-page {
+  min-height: 100vh;
+  background: #f0f4f1;
+  padding: 24px;
+  font-family: inherit;
+}
+
+/* ── Header ── */
+.mandi-header {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  margin-bottom: 20px;
+}
+.mandi-title-block { flex: 1; }
+.mandi-title-block h1 { font-size: 1.5rem; color: #14532d; margin: 0; }
+.mandi-title-block p  { font-size: 0.8rem; color: #6b7280; margin: 2px 0 0; }
+.icon-btn {
+  background: white;
+  border: 1px solid #d1d5db;
+  border-radius: 8px;
+  padding: 8px;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  color: #374151;
+}
+.icon-btn:hover { background: #f3f4f6; }
+
+/* ── Filters ── */
+.mandi-filters {
+  display: flex;
+  gap: 10px;
+  align-items: center;
+  flex-wrap: wrap;
+  margin-bottom: 20px;
+}
+.filter-pill {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  background: white;
+  border: 1px solid #d1d5db;
+  border-radius: 20px;
+  padding: 7px 14px;
+  color: #6b7280;
+  font-size: 0.85rem;
+}
+.filter-pill select { border: none; outline: none; background: transparent; font-size: 0.85rem; color: #111; cursor: pointer; }
+.filter-hint { font-size: 0.78rem; color: #9ca3af; margin-left: auto; }
+
+/* ── Skeleton ── */
+.mandi-skeleton-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+  gap: 14px;
+}
+.skeleton-card {
+  height: 160px;
+  border-radius: 16px;
+  background: linear-gradient(90deg, #e5e7eb 25%, #f3f4f6 50%, #e5e7eb 75%);
+  background-size: 200% 100%;
+  animation: shimmer 1.4s infinite;
+}
+@keyframes shimmer { 0%{background-position:200% 0} 100%{background-position:-200% 0} }
+
+.mandi-empty { text-align: center; padding: 60px; color: #9ca3af; }
+
+/* ── Cards ── */
+.mandi-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+  gap: 14px;
+}
+.mandi-card {
+  background: white;
+  border-radius: 16px;
+  padding: 18px 16px 12px;
+  box-shadow: 0 1px 6px rgba(0,0,0,0.07);
+  cursor: pointer;
+  transition: transform 0.15s, box-shadow 0.15s;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  border: 2px solid transparent;
+}
+.mandi-card:hover { transform: translateY(-3px); box-shadow: 0 6px 20px rgba(0,0,0,0.1); border-color: #16a34a; }
+.card-emoji { font-size: 2rem; line-height: 1; margin-bottom: 2px; }
+.card-img-wrap { width: 100%; height: 80px; border-radius: 10px; overflow: hidden; margin-bottom: 8px; background: #f0fdf4; display: flex; align-items: center; justify-content: center; }
+.card-crop-img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.card-emoji-fallback { font-size: 2.2rem; line-height: 1; }
+.card-body { flex: 1; }
+.card-top { display: flex; justify-content: space-between; align-items: center; margin-bottom: 2px; }
+.card-name { font-weight: 700; font-size: 1rem; color: #14532d; }
+.badge-up   { display:flex;align-items:center;gap:3px;background:#dcfce7;color:#16a34a;font-size:0.7rem;padding:2px 7px;border-radius:20px;font-weight:600; }
+.badge-down { display:flex;align-items:center;gap:3px;background:#fee2e2;color:#ef4444;font-size:0.7rem;padding:2px 7px;border-radius:20px;font-weight:600; }
+.card-price { font-size: 1.5rem; font-weight: 800; color: #15803d; }
+.card-price span { font-size: 0.72rem; font-weight: 400; color: #9ca3af; margin-left: 2px; }
+.card-market { font-size: 0.75rem; color: #9ca3af; margin-bottom: 8px; }
+.card-range {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-size: 0.72rem;
+  color: #6b7280;
+  background: #f9fafb;
+  padding: 5px 8px;
+  border-radius: 8px;
+}
+.sparkline { display: block; }
+.card-cta { font-size: 0.72rem; color: #16a34a; font-weight: 600; text-align: right; margin-top: 6px; }
+
+/* ── Drawer Overlay ── */
+.drawer-overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(0,0,0,0.45);
+  z-index: 1000;
+  display: flex;
+  justify-content: flex-end;
+}
+.insight-drawer {
+  width: min(480px, 100vw);
+  height: 100vh;
+  overflow-y: auto;
+  background: #fff;
+  box-shadow: -4px 0 30px rgba(0,0,0,0.15);
+  padding: 24px 22px 40px;
+  position: relative;
+  animation: slideIn 0.25s ease;
+}
+@keyframes slideIn { from{transform:translateX(100%)} to{transform:translateX(0)} }
+.drawer-close {
+  position: absolute;
+  top: 16px; right: 16px;
+  background: #f3f4f6;
+  border: none;
+  border-radius: 50%;
+  padding: 6px;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  color: #374151;
+}
+.drawer-close:hover { background: #e5e7eb; }
+
+/* Loading */
+.drawer-loading { display: flex; flex-direction: column; align-items: center; justify-content: center; height: 300px; gap: 16px; color: #6b7280; }
+.spinner { width: 36px; height: 36px; border: 3px solid #e5e7eb; border-top-color: #16a34a; border-radius: 50%; animation: spin 0.7s linear infinite; }
+@keyframes spin { to { transform: rotate(360deg); } }
+
+/* Hero */
+.drawer-hero {
+  display: flex;
+  gap: 16px;
+  align-items: flex-start;
+  margin-bottom: 18px;
+  padding-bottom: 18px;
+  border-bottom: 1px solid #f3f4f6;
+}
+.crop-img { width: 90px; height: 90px; object-fit: cover; border-radius: 14px; flex-shrink: 0; }
+.drawer-hero-info h2 { margin: 0 0 4px; font-size: 1.3rem; color: #14532d; }
+.current-price-big { font-size: 1.8rem; font-weight: 800; color: #15803d; }
+.current-price-big span { font-size: 0.8rem; font-weight: 400; color: #9ca3af; }
+.week-change { font-size: 0.85rem; font-weight: 600; margin-top: 4px; }
+.week-change.pos { color: #16a34a; }
+.week-change.neg { color: #ef4444; }
+
+/* Decision Banner */
+.decision-banner {
+  border-radius: 14px;
+  padding: 16px 18px;
+  margin-bottom: 22px;
+  display: flex;
+  gap: 14px;
+  align-items: flex-start;
+}
+.decision-banner.sell { background: #dcfce7; border: 1.5px solid #86efac; }
+.decision-banner.wait { background: #fef9c3; border: 1.5px solid #fde047; }
+.decision-tag { font-size: 1.1rem; font-weight: 800; white-space: nowrap; }
+.decision-banner.sell .decision-tag { color: #15803d; }
+.decision-banner.wait .decision-tag { color: #92400e; }
+.decision-banner p { margin: 2px 0 0; font-size: 0.875rem; color: #374151; line-height: 1.4; }
+
+/* Section */
+.drawer-section { margin-bottom: 26px; }
+.drawer-section h3 { font-size: 0.95rem; font-weight: 700; color: #14532d; margin: 0 0 12px; text-transform: uppercase; letter-spacing: 0.4px; }
+
+/* Chart */
+.chart-legend { display: flex; gap: 16px; font-size: 0.75rem; margin-bottom: 8px; }
+.legend-actual { color: #16a34a; font-weight: 600; }
+.legend-pred   { color: #f59e0b; font-weight: 600; }
+.chart-wrap { position: relative; }
+.trend-svg { width: 100%; height: 120px; display: block; }
+.chart-labels {
+  display: flex;
+  justify-content: space-between;
+  font-size: 0.65rem;
+  color: #9ca3af;
+  margin-top: 4px;
+}
+.chart-labels .pred-label { color: #f59e0b; }
+.price-points {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-top: 12px;
+}
+.price-point {
+  background: #f0fdf4;
+  border-radius: 8px;
+  padding: 5px 10px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  font-size: 0.72rem;
+  color: #6b7280;
+  min-width: 54px;
+}
+.price-point strong { font-size: 0.8rem; color: #14532d; }
+.price-point.pred { background: #fefce8; }
+.price-point.pred strong { color: #92400e; }
+
+/* Mandi Comparison */
+.mandi-compare-list { display: flex; flex-direction: column; gap: 10px; }
+.compare-row { display: flex; align-items: center; gap: 10px; }
+.compare-rank { font-size: 0.75rem; font-weight: 700; color: #9ca3af; width: 22px; flex-shrink: 0; }
+.compare-info { flex: 1; }
+.compare-market { font-size: 0.85rem; font-weight: 600; color: #1f2937; display: block; margin-bottom: 4px; }
+.compare-bar-wrap { height: 6px; background: #e5e7eb; border-radius: 4px; overflow: hidden; }
+.compare-bar { height: 100%; background: linear-gradient(90deg, #16a34a, #4ade80); border-radius: 4px; transition: width 0.6s ease; }
+.compare-prices { text-align: right; flex-shrink: 0; }
+.compare-prices strong { display: block; font-size: 0.9rem; color: #14532d; }
+.diff-pos { font-size: 0.72rem; color: #16a34a; font-weight: 600; }
+.diff-neg { font-size: 0.72rem; color: #ef4444; font-weight: 600; }
+
+.data-source-badge { display: inline-block; margin-top: 6px; font-size: 0.72rem; font-weight: 600; padding: 2px 8px; border-radius: 20px; }
+.data-source-badge.live { background: #dcfce7; color: #15803d; }
+.data-source-badge.est  { background: #fef9c3; color: #92400e; }
