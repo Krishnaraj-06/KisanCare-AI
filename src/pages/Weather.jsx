@@ -3,6 +3,7 @@ import { useNavigate } from 'react-router-dom'
 import { Cloud, Droplets, Wind, Thermometer, MapPin, Search, ArrowLeft, Sun, CloudRain, AlertTriangle, Eye, Gauge, Leaf, Sprout } from 'lucide-react'
 import { useTranslation } from '../context/TranslationContext'
 import LanguageToggle from '../components/LanguageToggle'
+import { API_BASE_URL } from '../config/api'
 import './Weather.css'
 
 const Weather = () => {
@@ -22,7 +23,7 @@ const Weather = () => {
     setLoading(true)
     setError(null)
     try {
-      const response = await fetch(`http://localhost:5001/weather/detailed?location=${encodeURIComponent(loc)}`)
+      const response = await fetch(`${API_BASE_URL}/weather/detailed?location=${encodeURIComponent(loc)}`)
       const data = await response.json()
       
       if (response.ok) {

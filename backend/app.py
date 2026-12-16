@@ -1,77 +1,88 @@
 # -*- coding: utf-8 -*-
 from flask import Flask, request, jsonify
 from flask_cors import CORS
+import html
 import os
+import re
+import secrets
 from dotenv import load_dotenv
 import requests
 import base64
 import json
 from datetime import datetime
+from itsdangerous import URLSafeTimedSerializer
+
+try:
+    from backend.db import authenticate_user, create_user, init_db
+except ImportError:
+    from db import authenticate_user, create_user, init_db
 
 load_dotenv()
 
 app = Flask(__name__)
-CORS(app)
+app.config['SECRET_KEY'] = os.getenv('SECRET_KEY') or secrets.token_hex(32)
+
+allowed_origins = [
+    origin.strip()
+    for origin in os.getenv('ALLOWED_ORIGINS', 'http://localhost:5173,http://127.0.0.1:5173').split(',')
+    if origin.strip()
+]
+CORS(app, origins=allowed_origins)
 
 GROQ_API_KEY = os.getenv('GROQ_API_KEY')
 OPENAI_API_KEY = os.getenv('OPENAI_API_KEY')
 GOOGLE_API_KEY = os.getenv('GOOGLE_API_KEY')  # Free Gemini Vision
 OPENWEATHER_API_KEY = os.getenv('OPENWEATHER_API_KEY', 'demo')
 
-users_db = {}
+init_db()
+_token_serializer = URLSafeTimedSerializer(app.config['SECRET_KEY'])
 conversation_history = {}
+
+
+def _issue_auth_token(user: dict) -> str:
+    return _token_serializer.dumps({'id': user['id'], 'email': user['email'], 'role': user.get('role', 'farmer')})
+
 
 @app.route('/')
 def home():
     return "KisanCare AI Backend Running"
 
+
+@app.route('/health', methods=['GET'])
+def health():
+    return jsonify({'status': 'ok', 'service': 'kisancare-ai'})
+
+
 @app.route('/auth/register', methods=['POST'])
 def register():
-    data = request.json
+    data = request.get_json(silent=True) or {}
     email = data.get('email')
-    
-    if not email or not data.get('password'):
+    password = data.get('password')
+
+    if not email or not password:
         return jsonify({'success': False, 'error': 'Email and password required'}), 400
-    
-    if email in users_db:
+
+    user_response = create_user(data, created_at=datetime.now().isoformat())
+    if user_response is None:
         return jsonify({'success': False, 'error': 'Email already registered'}), 400
-    
-    user_id = str(len(users_db) + 1)
-    user_data = {
-        'id': user_id,
-        'email': email,
-        'password': data.get('password'),
-        'name': data.get('name'),
-        'role': data.get('role'),
-        'location': data.get('location'),
-        'latitude': data.get('latitude'),
-        'longitude': data.get('longitude'),
-        'primaryCrop': data.get('primaryCrop'),
-        'landSize': data.get('landSize'),
-        'createdAt': datetime.now().isoformat()
-    }
-    
-    users_db[email] = user_data
-    user_response = {k: v for k, v in user_data.items() if k != 'password'}
-    
-    return jsonify({'success': True, 'user': user_response})
+
+    return jsonify({'success': True, 'user': user_response, 'token': _issue_auth_token(user_response)})
+
 
 @app.route('/auth/login', methods=['POST'])
 def login():
-    data = request.json
+    data = request.get_json(silent=True) or {}
     email = data.get('email')
     password = data.get('password')
-    
+
     if not email or not password:
         return jsonify({'success': False, 'error': 'Email and password required'}), 400
-    
-    user = users_db.get(email)
-    
-    if not user or user['password'] != password:
+
+    user_response = authenticate_user(email, password)
+    if not user_response:
         return jsonify({'success': False, 'error': 'Invalid email or password'}), 401
-    
-    user_response = {k: v for k, v in user.items() if k != 'password'}
-    return jsonify({'success': True, 'user': user_response})
+
+    return jsonify({'success': True, 'user': user_response, 'token': _issue_auth_token(user_response)})
 
 @app.route('/weather', methods=['GET'])
 def get_weather():
@@ -418,13 +429,14 @@ Format output in HTML with proper headings, lists, and emphasis. Keep it structu
             return jsonify({'error': f"API Error: {result['error'].get('message', 'Unknown error')}"}), 500
         
         analysis = result['choices'][0]['message']['content']
-        
-        # Convert markdown to HTML-like format
-        analysis = analysis.replace('**', '<strong>').replace('**', '</strong>')
-        analysis = analysis.replace('\n\n', '</p><p>')
-        analysis = analysis.replace('\n- ', '<li>').replace('\n', '<br>')
-        analysis = f'<p>{analysis}</p>'
-        
+
+        # Escape any raw HTML before formatting markdown safely
+        safe_text = html.escape(analysis)
+        safe_text = re.sub(r'\*\*(.+?)\*\*', r'<strong>\1</strong>', safe_text)
+        safe_text = safe_text.replace('\n\n', '</p><p>')
+        safe_text = safe_text.replace('\n- ', '<li>').replace('\n', '<br>')
+        analysis = f'<p>{safe_text}</p>'
+
         return jsonify({'analysis': analysis})
     
     except requests.exceptions.RequestException as e:
@@ -860,4 +872,6 @@ Based on the ML diagnosis and agricultural evidence above, provide:
 
 
 if __name__ == '__main__':
-    app.run(debug=True, port=5001)
+    debug_mode = os.getenv('FLASK_DEBUG', 'false').lower() == 'true'
+    port = int(os.getenv('PORT', '5001'))
+    app.run(debug=debug_mode, port=port)

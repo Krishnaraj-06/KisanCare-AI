@@ -2,6 +2,7 @@ import React, { useState, useEffect } from 'react'
 import { useNavigate } from 'react-router-dom'
 import { MapPin, Leaf, Cloud, Droplets, Wind, AlertTriangle, TrendingUp, Calendar, ArrowLeft, Loader } from 'lucide-react'
 import { useAuth } from '../context/AuthContext'
+import { API_BASE_URL } from '../config/api'
 import Card from '../components/Card'
 import Button from '../components/Button'
 import './DecisionSupport.css'
@@ -28,7 +29,7 @@ const DecisionSupport = () => {
 
   const fetchWeather = async (lat, lon, locationName) => {
     try {
-      const response = await fetch(`http://localhost:5001/weather?lat=${lat}&lon=${lon}&location=${locationName}`)
+      const response = await fetch(`${API_BASE_URL}/weather?lat=${lat}&lon=${lon}&location=${locationName}`)
       const data = await response.json()
       setWeather(data)
     } catch (error) {
@@ -44,7 +45,7 @@ const DecisionSupport = () => {
 
     setLoading(true)
     try {
-      const response = await fetch('http://localhost:5001/decision-support', {
+      const response = await fetch(`${API_BASE_URL}/decision-support`, {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({

@@ -3,6 +3,7 @@ import { useNavigate } from 'react-router-dom'
 import { ArrowLeft, Upload, Camera, Leaf, AlertCircle, CheckCircle, XCircle, Loader } from 'lucide-react'
 import { useTranslation } from '../context/TranslationContext'
 import LanguageToggle from '../components/LanguageToggle'
+import { API_BASE_URL } from '../config/api'
 import './CropHealth.css'
 
 const CropHealth = () => {
@@ -42,8 +43,8 @@ const CropHealth = () => {
 
     try {
       const [apiRes, mlRes] = await Promise.allSettled([
-        fetch('http://localhost:5001/image', { method: 'POST', body: formData }),
-        fetch('http://localhost:5001/ml/analyze', { method: 'POST', body: mlFormData })
+        fetch(`${API_BASE_URL}/image`, { method: 'POST', body: formData }),
+        fetch(`${API_BASE_URL}/ml/analyze`, { method: 'POST', body: mlFormData })
       ])
 
       if (apiRes.status === 'fulfilled' && apiRes.value.ok) {
