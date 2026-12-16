@@ -3,6 +3,7 @@ import { useNavigate } from 'react-router-dom'
 import { MapContainer, TileLayer, Marker, Circle, useMapEvents } from 'react-leaflet'
 import 'leaflet/dist/leaflet.css'
 import L from 'leaflet'
+import { API_BASE_URL } from '../config/api'
 import {
   Cloud, Droplets, Wind, Thermometer, Gauge, Leaf, AlertTriangle,
   TrendingUp, User, LogOut, MapPin, RefreshCw, Sparkles, Navigation, MessageCircle, Activity, BarChart2, ShoppingCart
@@ -122,7 +123,7 @@ const ModernDashboard = () => {
       }
       console.log('Sending payload:', payload)
       
-      const response = await fetch('http://localhost:5001/decision-support', {
+      const response = await fetch(`${API_BASE_URL}/decision-support`, {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify(payload)

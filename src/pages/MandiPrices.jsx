@@ -3,6 +3,7 @@ import { useNavigate } from 'react-router-dom'
 import { TrendingUp, TrendingDown, Search, RefreshCw, ArrowLeft, X } from 'lucide-react'
 import { useTranslation } from '../context/TranslationContext'
 import LanguageToggle from '../components/LanguageToggle'
+import { API_BASE_URL } from '../config/api'
 import './MandiPrices.css'
 
 const COMMODITIES = ['Wheat', 'Rice', 'Onion', 'Tomato', 'Potato', 'Maize', 'Soybean', 'Cotton', 'Sugarcane', 'Mustard']
@@ -90,7 +91,7 @@ export default function MandiPrices() {
       const params = new URLSearchParams()
       if (commodity) params.append('commodity', commodity)
       if (state && state !== 'All States') params.append('state', state)
-      const res = await fetch(`http://localhost:5001/mandi?${params}`)
+      const res = await fetch(`${API_BASE_URL}/mandi?${params}`)
       const data = await res.json()
       setRecords(data.records || [])
       setSource(data.source)
@@ -101,7 +102,7 @@ export default function MandiPrices() {
   const fetchSparkline = async (name) => {
     if (sparklines[name]) return
     try {
-      const res = await fetch(`http://localhost:5001/mandi/insights?commodity=${encodeURIComponent(name.toLowerCase())}`)
+      const res = await fetch(`${API_BASE_URL}/mandi/insights?commodity=${encodeURIComponent(name.toLowerCase())}`)
       const data = await res.json()
       if (data.trend) {
         setSparklines(prev => ({ ...prev, [name]: data.trend }))
@@ -116,7 +117,7 @@ export default function MandiPrices() {
     setInsightLoading(true)
     setInsight({ loading: true, commodity: name })
     try {
-      const res = await fetch(`http://localhost:5001/mandi/insights?commodity=${encodeURIComponent(name.toLowerCase())}`)
+      const res = await fetch(`${API_BASE_URL}/mandi/insights?commodity=${encodeURIComponent(name.toLowerCase())}`)
       const data = await res.json()
       setInsight(data)
     } catch {

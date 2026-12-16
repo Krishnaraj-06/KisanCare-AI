@@ -1,5 +1,7 @@
+import { API_BASE_URL } from '../config/api';
+
 // Weather API integration
-const API_URL = 'http://localhost:5001';
+const API_URL = API_BASE_URL;
 
 export const getWeatherData = async (location, latitude, longitude) => {
   try {

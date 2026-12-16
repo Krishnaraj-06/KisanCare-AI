@@ -3,6 +3,7 @@ import { useNavigate } from 'react-router-dom'
 import { Leaf, Plus, Trash2, CheckSquare, Square, TrendingUp, TrendingDown, Bot, LogOut, MapPin, Cloud, Activity, MessageCircle, User, BarChart2 } from 'lucide-react'
 import { useAuth } from '../context/AuthContext'
 import { useTranslation } from '../context/TranslationContext'
+import { API_BASE_URL } from '../config/api'
 import LanguageToggle from '../components/LanguageToggle'
 import { readJSON, writeJSON } from '../engine/storage'
 import './FarmTracker.css'
@@ -81,7 +82,7 @@ export default function FarmTracker() {
   const getAIPlan = async (task) => {
     setAiLoading(task.id)
     try {
-      const res = await fetch('http://localhost:5001/chat', {
+      const res = await fetch(`${API_BASE_URL}/chat`, {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({ message: `I am a farmer. Give me a short step-by-step plan for this task: "${task.title}" (Category: ${task.category}, Priority: ${task.priority}). Keep it practical and concise.` })
